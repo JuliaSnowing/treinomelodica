@@ -1,2 +1,11 @@
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=treino-melodica-v2.html">
+<title>Treino de Melódica</title>
+<script>
+function abrir(){ location.replace("treino-melodica-v"+(localStorage.mv||3)+".html"); }
+fetch("https://api.github.com/repos/JuliaSnowing/treinomelodica/contents/")
+.then(r=>r.json()).then(l=>{
+  const n=Math.max(...l.map(f=>+((f.name.match(/^treino-melodica-v(\d+)\.html$/)||[])[1]||0)));
+  if(n>0) localStorage.mv=n;
+  abrir();
+}).catch(abrir);
+</script>
